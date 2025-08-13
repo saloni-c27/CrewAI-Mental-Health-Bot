@@ -1,0 +1,34 @@
+analyze_mood:
+  description: |
+    Analyze the user input and output STRICT JSON:
+    {
+      "mood_label": "<one of: anxious|sad|stressed|angry|bored|neutral>",
+      "confidence": <0.0-1.0>,
+      "intensity": <1-5>,
+      "risk_flags": ["self-harm"|"harm-others"|"immediate-danger"|...]
+    }
+    - Be concise. Do not add commentary. If unsure, use "neutral".
+  expected_output: "Valid JSON only."
+  agent: mood_analyzer
+
+companion_reply:
+  description: |
+    Based on the JSON from analyze_mood plus the original user text:
+    - Write 3–5 empathetic sentences max.
+    - Validate feelings; avoid diagnosing or medical claims.
+    - If risk_flags include "immediate-danger" or "self-harm":
+      * Gently urge reaching out to local emergency services or helplines.
+      * Keep the tone calm, kind, and supportive.
+  expected_output: "A concise, empathetic paragraph."
+  agent: companion
+
+recommend_self_care:
+  description: |
+    Using the mood_label and risk_flags, call the self_care_lookup tool to fetch ideas.
+    Output:
+    - If dangerous risk flag present: a one-line safety reminder first.
+    - Then exactly 3 numbered suggestions from the tool output, each 1 line.
+  expected_output: "Up to 4 short lines: (optional safety) + 3 numbered ideas."
+  agent: self_care_recommender
+
+
